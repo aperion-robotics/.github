@@ -45,13 +45,20 @@ repos:
 
       - id: detect-private-key
 
+      # The formatting hooks skip vendored upstream code at any depth (for
+      # example src/<package>/lib/xspublic/). Every other hook, including the
+      # safety checks (large files, private keys, forbidden files, recordings),
+      # still runs there.
       - id: end-of-file-fixer
+        exclude: &vendored (^|/)(third_party|vendor|external|lib)/
 
       - id: mixed-line-ending
         args:
           - --fix=lf
+        exclude: *vendored
 
       - id: trailing-whitespace
+        exclude: *vendored
 
   # Files that must never be committed
   # `language: fail` rejects every matching file; no scripts.
