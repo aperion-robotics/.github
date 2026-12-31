@@ -194,13 +194,16 @@ with:
       "command": "bash",
       "args": [
         "-lc",
-        "pre-commit run --config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml --all-files"
+        "pre-commit run --config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml --from-ref origin/main --to-ref HEAD"
       ],
       "problemMatcher": []
     }
   ]
 }
 ```
+
+The baseline task checks the files changed against `origin/main`; change the ref in repositories with another
+default branch.
 
 Run tasks from:
 
@@ -496,8 +499,13 @@ depending on the repository.
 Run the organization baseline:
 
 ```bash
-pre-commit run   --config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml   --all-files
+git fetch origin
+pre-commit run   --config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml   --from-ref origin/main   --to-ref HEAD
 ```
+
+Replace `origin/main` with the default branch of the repository. This checks the files changed by the branch,
+as CI does. In an existing repository `--all-files` also rewrites files the branch does not touch; keep it for
+new repositories.
 
 For ROS 2:
 

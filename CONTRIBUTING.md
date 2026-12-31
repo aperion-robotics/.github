@@ -80,7 +80,7 @@ rules (advisory). Editing the title re-runs the check.
 
 - type: `build`, `ci`, `chore`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style` or `test`
 - subject: not capitalized, no trailing period, header at most 100 characters
-- body and footer: preceded by a blank line, lines at most 100 characters
+- body and footer: lines at most 100 characters; a missing blank line before them is reported as a warning
 - breaking changes: `feat!: ...` or a `BREAKING CHANGE:` footer
 
 When squash-merging, keep the squash commit message in the same format.

@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repository CI Files | Aperion</title><link rel="stylesheet" href="style.css"></head><body><header>APERION <b>ROBOTICS</b> / Developer Handbook</header><div class="layout"><aside><strong>CONTENTS</strong><a class="" href="index.html">Overview</a><a class="" href="ci-policy.html">CI Policy</a><a class="" href="workstation.html">Workstation &amp; Pre-commit</a><a class="" href="vscode.html">VS Code &amp; EditorConfig</a><a class="" href="ros1.html">ROS1 Melodic / Noetic</a><a class="" href="ros2.html">ROS2 Lyrical</a><a class="active" href="repository-ci-files.html">Repository CI Files</a><a class="" href="pull-requests.html">Pull Request Workflow</a><a class="" href="contributing-central-ci.html">Contributing to Central CI</a><a class="" href="ci-testing.html">CI Testing &amp; Validation</a></aside><main><article><h1>Repository CI Files</h1>
-<p>Consumer repositories contain <strong>no workflows</strong>. They influence the central ROS workflows only through files under
+<p>Consumer repositories do <strong>not</strong> copy the central workflows; they may keep additional workflows of their own (for
+example deploy or release). They influence the central ROS workflows only through files under
 <code>.ci/</code>, one pair per workflow (<code>ros1-melodic</code>, <code>ros1-noetic</code>, <code>ros2-lyrical</code>):</p>
 <table>
 <thead>
@@ -31,7 +32,7 @@
 <li>Every <code>aperion-robotics</code> repository in the manifest must be listed in
 <a href="https://github.com/aperion-robotics/.github/blob/main/ci/source-deps/allowed-repositories.txt"><code>ci/source-deps/allowed-repositories.txt</code></a>. Add it through a pull request to the central repository, otherwise the workflow fails before the build.</li>
 <li>The GitHub App token is scoped to exactly the referenced repositories and exists only in the import step.</li>
-<li>SSH URLs (<code>git@github.com:...</code>) are fetched over HTTPS. Public repositories do not need an allowlist entry.</li>
+<li>SSH URLs (<code>git@github.com:...</code>) are fetched over HTTPS. Public <code>aperion-robotics</code> repositories need an allowlist entry too; only repositories outside the organization do not.</li>
 <li>ROS 2 builds and tests only the repository's own packages. Dependencies are just built, not triggered for testing.</li>
 </ul>
 <h2>Options (<code>.env</code>)</h2>
@@ -53,7 +54,7 @@
 </tr>
 </tbody>
 </table>
-<p>Values are a single line of letters, digits, spaces and <code>_ . , : = / + * @ -</code>. Anything else leads to a failed workflow.
+<p>Values are a single line of letters, digits, spaces and <code>_ . , : = / + * @ -</code>. Anything else, including quotes, <code>$</code>, <code>;</code>, <code>|</code>, <code>&amp;</code> and backticks, leads to a failed workflow.
 Prefer fixing the rosdep key in <code>package.xml</code> over <code>ROSDEP_SKIP_KEYS</code>.</p>
 <p>Example:</p>
 <pre><code class="language-text"># .ci/ros2-lyrical.env

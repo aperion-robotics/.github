@@ -16,7 +16,48 @@ test: cover navigation watchdog
 docs: document development setup
 ci: add ROS2 static analysis
 </code></pre>
-<p>Rules (commitlint): Start with a lowercase type chosen between <code>build</code>, <code>ci</code>, <code>chore</code>, <code>docs</code>, <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>refactor</code>, <code>revert</code>, <code>style</code> and <code>test</code>. You can optionally scope it (e.g. <code>fix(move_base_flex): ...</code>). The subject should not contain a trailing period and be a maximum of 100 characters. Breaking changes as <code>feat!: ...</code> or a <code>BREAKING CHANGE:</code> footer. The title check is blocking on <code>production</code> quality. Each individual commit is linted with the same rules as an advisory check, so keep them in the same format when merging without squash. More info on <a href="https://www.conventionalcommits.org/en/v1.0.0/#specification">Conventional Commits</a>.</p>
+<p>Rules (commitlint): Start with a lowercase type chosen between <code>build</code>, <code>ci</code>, <code>chore</code>, <code>docs</code>, <code>feat</code>, <code>fix</code>, <code>perf</code>, <code>refactor</code>, <code>revert</code>, <code>style</code> and <code>test</code>. You can optionally scope it (e.g. <code>fix(move_base_flex): ...</code>). The subject should not contain a trailing period, and the header (type, scope and subject) is limited to 100 characters. Breaking changes as <code>feat!: ...</code> or a <code>BREAKING CHANGE:</code> footer. The title check fails on a non-conforming title, except for the <code>experimental</code> and <code>legacy</code> quality profiles, where it only warns. Each individual commit is linted with the same rules as an advisory check, so keep them in the same format when merging without squash. More info on <a href="https://www.conventionalcommits.org/en/v1.0.0/#specification">Conventional Commits</a>.</p>
 <p>Describe any changes to topics, services, actions, parameters, TF frames and hardware or robot-safety implications. Do not commit keys, passwords, production credentials, customer data or unapproved rosbags.</p>
+<h2>Check names on a pull request</h2>
+<p>GitHub lists the job name of each central workflow, not the workflow name:</p>
+<table>
+<thead>
+<tr>
+  <th>Workflow</th>
+  <th>Check name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Aperion Baseline</td>
+  <td><code>repository hygiene</code></td>
+</tr>
+<tr>
+  <td>Pull Request Title</td>
+  <td><code>pull request title</code></td>
+</tr>
+<tr>
+  <td>Dependency Review</td>
+  <td><code>dependency vulnerabilities</code></td>
+</tr>
+<tr>
+  <td>ROS1 Melodic CI</td>
+  <td><code>ROS1 Melodic / industrial_ci</code></td>
+</tr>
+<tr>
+  <td>ROS1 Noetic CI</td>
+  <td><code>ROS1 Noetic / industrial_ci</code></td>
+</tr>
+<tr>
+  <td>ROS2 Lyrical CI</td>
+  <td><code>ROS2 Lyrical / build &amp; test</code></td>
+</tr>
+<tr>
+  <td>Central CI Self-Test</td>
+  <td><code>central CI definition self-test</code></td>
+</tr>
+</tbody>
+</table>
+<p>The self-test runs only in the central <code>.github</code> repository.</p>
 <p><strong>Further reading:</strong> <a href="https://github.com/aperion-robotics/.github/blob/main/CONTRIBUTING.md">Contribution guidelines</a>.</p>
 </article><footer>Generated from docs/handbook Markdown.</footer></main></div></body></html>

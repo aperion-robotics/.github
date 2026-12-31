@@ -13,14 +13,18 @@ Shared configuration lives in [aperion-robotics/.github](https://github.com/aper
 
 ## Repository properties
 
-- `ci_managed=true` enables the shared baseline and dependency checks.
-- `ros1_melodic`, `ros1_noetic`, `ros2_lyrical` select distribution-specific checks independently.
+- `ci_managed=true` is the intended target of the shared baseline, the pull request title check and the dependency checks.
+- `ros1_melodic`, `ros1_noetic`, `ros2_lyrical` select distribution-specific checks independently. The `ros2_jazzy`
+  property exists in the organization schema, but there is no Jazzy workflow yet, so setting it has no effect.
 - `codeql_required=true` selects the CodeQL results ruleset; it does not execute the scanner itself.
 - `ci_pilot=true` identifies the dedicated CI validation repositories when pilot rulesets are configured.
 - `quality_profile` sets the strictness: `production` makes the advisory hooks (`typos`, `actionlint`, `zizmor`) blocking,
-  `experimental` and `legacy` turn the PR title check into a warning, `development` (default) is in between.
+  `experimental` and `legacy` turn the PR title check into a warning, `development` is in between. An unset value behaves
+  like `development`.
 - `product` sets the owner (`aristos`, `bluebot`, `shared`, `infrastructure`, `other`).
-  \-`security_tier` highlights security importance.
+- `security_tier` highlights security importance.
+- `product` and `security_tier` are descriptive labels: no workflow reads them today. The workflows read only
+  `quality_profile`.
 
 Use **one ROS generation per repository**: several ROS1 distributions may be enabled together, but not ROS1 and ROS2, because both workflows resolve every `package.xml`. Migrate to ROS2 in a separate repository or on a branch that switches the properties when merged. Pilot rulesets and production rulesets must **not overlap** in a way that runs two revisions of the same required workflow. Defaults are protected: changes go via PR and review.
 

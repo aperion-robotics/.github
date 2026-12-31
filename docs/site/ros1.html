@@ -31,5 +31,12 @@ catkin_test_results --verbose
 </code></pre>
 <p>Source dependencies and CI options are set in <code>.ci/ros1-melodic.*</code> / <code>.ci/ros1-noetic.*</code> (<a href="repository-ci-files.html">repository CI files</a>).</p>
 <p><code>industrial_ci</code> is authoritative in CI and also runs <code>catkin_lint</code> and <code>clang-tidy</code>, with Python error checks for Noetic. Respect existing package-level <code>roslint</code> tests.</p>
+<p>Blocking level in CI:</p>
+<ul>
+<li><code>catkin_lint</code>: errors fail the job; warnings are reported without failing it.</li>
+<li><code>clang-tidy</code>: receives the pull request base, so that only changed files are analysed. With the current setting (<code>CLANG_TIDY: &quot;true&quot;</code>) its warnings appear in the log and do not fail the job.</li>
+<li>Python: Noetic runs <code>pylint --errors-only</code>, which fails the job on errors. Melodic has no Python static check.</li>
+</ul>
+<p>The compiler cache (ccache) is scoped to a pull request: later pushes and re-runs of the same pull request reuse it.</p>
 <p><strong>Do not</strong> mass-apply <code>ament_uncrustify</code>, modern Python formatters or large formatting-only changes to legacy ROS1 code. Maintain Python2 compatibility where required.</p>
 </article><footer>Generated from docs/handbook Markdown.</footer></main></div></body></html>
