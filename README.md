@@ -21,6 +21,7 @@ It includes:
 - VS Code and pre-commit setup
 - ROS1 Melodic / Noetic development
 - ROS2 Lyrical development
+- Repository CI files (source dependencies and CI options)
 - Pull request and code review workflow
 - Contributing to central CI
 - CI testing and validation procedures
@@ -120,6 +121,9 @@ Organization Settings
 | `security_tier`   | Single select | `standard`, `product`, `critical`                         | Security importance                |
 | `codeql_required` | Boolean       | `true`, `false`                                           | Makes CodeQL a required merge gate |
 | `ci_pilot`        | Boolean       | `true`, `false`                                           | Receives central CI changes first  |
+
+The `ros2_jazzy` property also exists in the organization schema, but there is no Jazzy workflow yet, so setting it
+has no effect.
 
 Example ARISTOS Noetic production repository:
 
@@ -564,6 +568,11 @@ and `ROS_REPO` is not set.
 ROS 1 builds cache compiler output (ccache) per pull request, so later pushes to the same pull request
 rebuild faster.
 
+Static analysis in the ROS 1 workflows: `catkin_lint` errors fail the job, its warnings are reported without
+failing it. `clang-tidy` receives the pull request base (`CLANG_TIDY_BASE_REF`), so that only changed files are
+analysed; with the current `CLANG_TIDY: "true"` setting its warnings appear in the log and do not fail the job.
+Noetic also runs `pylint --errors-only`, which fails the job on errors; Melodic has no Python static check.
+
 ### Melodic
 
 Uses:
@@ -758,6 +767,20 @@ Pull request
  Merge
 ```
 
+On the pull request, GitHub lists the job name of each workflow as the check name:
+
+| Workflow             | Check name                        |
+| -------------------- | --------------------------------- |
+| Aperion Baseline     | `repository hygiene`              |
+| Pull Request Title   | `pull request title`              |
+| Dependency Review    | `dependency vulnerabilities`      |
+| ROS1 Melodic CI      | `ROS1 Melodic / industrial_ci`    |
+| ROS1 Noetic CI       | `ROS1 Noetic / industrial_ci`     |
+| ROS2 Lyrical CI      | `ROS2 Lyrical / build & test`     |
+| Central CI Self-Test | `central CI definition self-test` |
+
+The self-test runs only in this repository.
+
 Existing PRs opened before a new required-workflow ruleset was activated may display:
 
 ```text
@@ -933,7 +956,7 @@ for distro in ros1-melodic ros1-noetic ros2-lyrical; do
 done
 
 # Central CI PR:
-gh pr checks 3 --repo aperion-robotics/.github
+gh pr checks <number> --repo aperion-robotics/.github
 
 # Inspect which central workflow revision a pilot run used:
 gh run view <run-id> --repo aperion-robotics/<pilot-app-repo> --log

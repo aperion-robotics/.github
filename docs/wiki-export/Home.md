@@ -2,7 +2,7 @@
 
 A practical onboarding and CI handbook for the ARISTOS, BlueBOT and shared engineering repositories.
 
-> **Rollout:** Central CI has passed Melodic, Noetic and Lyrical pilot tests; PR [#3](https://github.com/aperion-robotics/.github/pull/3) remains subject to review. Production activation is phased. Check the current central README for the live policy.
+> **Rollout:** Central CI has passed Melodic, Noetic and Lyrical pilot tests and its configuration (PR [#3](https://github.com/aperion-robotics/.github/pull/3)) is merged to `main`. Production activation is phased. Check the current central README for the live policy.
 
 ## Quick start
 

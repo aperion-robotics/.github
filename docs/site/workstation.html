@@ -9,7 +9,7 @@ pipx install pre-commit==4.6.2
 pre-commit --version
 </code></pre>
 <h2>2. Obtain the central pre-commit configuration</h2>
-<p>After central CI PR #3 is merged, use <code>main</code>:</p>
+<p>The approved configuration is on <code>main</code>:</p>
 <pre><code class="language-bash">mkdir -p ~/.config/aperion
 git clone https://github.com/aperion-robotics/.github.git ~/.config/aperion/dot-github
 pre-commit validate-config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml
@@ -17,13 +17,13 @@ pre-commit validate-config ~/.config/aperion/dot-github/ci/precommit/baseline.ya
 <p>If you already cloned it:</p>
 <pre><code class="language-bash">git -C ~/.config/aperion/dot-github pull --ff-only
 </code></pre>
-<p>Before merge, maintainers evaluating the candidate may explicitly use <code>ci/final-ci-configuration</code>; it is <strong>not</strong> the general rollout ref.</p>
+<p>Maintainers evaluating a central CI change may explicitly use its pull request branch; it is <strong>not</strong> the general rollout ref.</p>
 <h2>3. Install the hook per local repository</h2>
 <pre><code class="language-bash">cd /path/to/aperion-repository
 pre-commit install --config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml --install-hooks
 test -x .git/hooks/pre-commit &amp;&amp; echo 'Aperion pre-commit hook installed'
 </code></pre>
-<p>When <code>git commit</code> is executed <strong>on the host</strong>, the hook checks staged files. A container-only commit may bypass the host hook.</p>
+<p>When <code>git commit</code> is executed <strong>on the host</strong>, the hook checks staged files. A commit made inside a container on the same working tree runs the same hook: without <code>pre-commit</code> there it fails with <code>`pre-commit` not found</code>. pre-commit 4.6.2 needs Python 3.10 or newer, which the stock Melodic (Python 3.6) and Noetic (Python 3.8) containers do not have, so commit from the host.</p>
 <h2>4. Manual checks</h2>
 <pre><code class="language-bash"># Staged changes
 pre-commit run --config ~/.config/aperion/dot-github/ci/precommit/baseline.yaml

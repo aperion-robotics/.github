@@ -15,7 +15,7 @@ pre-commit --version
 
 ## 2. Obtain the central pre-commit configuration
 
-After central CI PR #3 is merged, use `main`:
+The approved configuration is on `main`:
 
 ```bash
 mkdir -p ~/.config/aperion
@@ -29,7 +29,7 @@ If you already cloned it:
 git -C ~/.config/aperion/dot-github pull --ff-only
 ```
 
-Before merge, maintainers evaluating the candidate may explicitly use `ci/final-ci-configuration`; it is **not** the general rollout ref.
+Maintainers evaluating a central CI change may explicitly use its pull request branch; it is **not** the general rollout ref.
 
 ## 3. Install the hook per local repository
 
@@ -39,7 +39,7 @@ pre-commit install --config ~/.config/aperion/dot-github/ci/precommit/baseline.y
 test -x .git/hooks/pre-commit && echo 'Aperion pre-commit hook installed'
 ```
 
-When `git commit` is executed **on the host**, the hook checks staged files. A container-only commit may bypass the host hook.
+When `git commit` is executed **on the host**, the hook checks staged files. A commit made inside a container on the same working tree runs the same hook: without `pre-commit` there it fails with `` `pre-commit` not found ``. pre-commit 4.6.2 needs Python 3.10 or newer, which the stock Melodic (Python 3.6) and Noetic (Python 3.8) containers do not have, so commit from the host.
 
 ## 4. Manual checks
 

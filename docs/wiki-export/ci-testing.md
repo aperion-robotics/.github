@@ -27,8 +27,8 @@ for distro in ros1-melodic ros1-noetic ros2-lyrical; do
   gh pr checks 1 --repo "aperion-robotics/ci-pilot-${distro}-app"
 done
 
-# Central PR check (replace number when testing a future PR)
-gh pr checks 3 --repo aperion-robotics/.github
+# Central PR check (number of the central pull request under test)
+gh pr checks <number> --repo aperion-robotics/.github
 
 # Inspect failure logs
 gh run view <run-id> --repo aperion-robotics/<pilot-repository> --log-failed

@@ -25,6 +25,16 @@ The organization baseline currently checks for:
 - mixed line endings
 - trailing whitespace
 - forbidden files (`.env`, private keys, keystores, OS/editor artifacts)
+- rosbag recordings (`.bag`, `.bag.active`, `.mcap`, `.db3`) outside `test/`, `tests/`, `test_data/` or `testdata/`
+  directories
+
+The three formatting hooks (final newline, line endings, trailing whitespace) skip `third_party/`, `vendor/`,
+`external/` and `lib/` directories at any depth, so vendored upstream code is not rewritten. All other hooks still
+run there.
+
+Three advisory hooks, `typos`, `actionlint` and `zizmor`, run only on request with `--hook-stage manual`, for example
+`pre-commit run typos --hook-stage manual --config <baseline.yaml>`. CI reports their findings and blocks on them
+only when `quality_profile = production`.
 
 The generic baseline intentionally does **not** enforce ROS-specific C++ or Python formatting.
 
@@ -57,7 +67,7 @@ and commit from the host; the container only needs the source tree, which is usu
 
 ## Install `pipx`
 
-On Ubuntu 23.04 and newer, including Ubuntu 24.04:
+On Ubuntu 22.04 and newer, including Ubuntu 24.04:
 
 ```bash
 sudo apt update

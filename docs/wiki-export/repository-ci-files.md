@@ -1,6 +1,7 @@
 # Repository CI Files
 
-Consumer repositories contain **no workflows**. They influence the central ROS workflows only through files under
+Consumer repositories do **not** copy the central workflows; they may keep additional workflows of their own (for
+example deploy or release). They influence the central ROS workflows only through files under
 `.ci/`, one pair per workflow (`ros1-melodic`, `ros1-noetic`, `ros2-lyrical`):
 
 | File                   | Purpose                                                                |
@@ -23,7 +24,7 @@ repositories:
 - Every `aperion-robotics` repository in the manifest must be listed in
   [`ci/source-deps/allowed-repositories.txt`](https://github.com/aperion-robotics/.github/blob/main/ci/source-deps/allowed-repositories.txt). Add it through a pull request to the central repository, otherwise the workflow fails before the build.
 - The GitHub App token is scoped to exactly the referenced repositories and exists only in the import step.
-- SSH URLs (`git@github.com:...`) are fetched over HTTPS. Public repositories do not need an allowlist entry.
+- SSH URLs (`git@github.com:...`) are fetched over HTTPS. Public `aperion-robotics` repositories need an allowlist entry too; only repositories outside the organization do not.
 - ROS 2 builds and tests only the repository's own packages. Dependencies are just built, not triggered for testing.
 
 ## Options (`.env`)
@@ -33,7 +34,7 @@ repositories:
 | `ros1-melodic`, `ros1-noetic` | `ROSDEP_SKIP_KEYS`, `ADDITIONAL_DEBS`, `CMAKE_ARGS`, `TARGET_CMAKE_ARGS`, `UPSTREAM_CMAKE_ARGS`, `CATKIN_LINT_ARGS`, `CLANG_TIDY_ARGS` |
 | `ros2-lyrical`                | `ROSDEP_SKIP_KEYS`, `CMAKE_ARGS`                                                                                                       |
 
-Values are a single line of letters, digits, spaces and `_ . , : = / + * @ -`. Anything else leads to a failed workflow.
+Values are a single line of letters, digits, spaces and `_ . , : = / + * @ -`. Anything else, including quotes, `$`, `;`, `|`, `&` and backticks, leads to a failed workflow.
 Prefer fixing the rosdep key in `package.xml` over `ROSDEP_SKIP_KEYS`.
 
 Example:

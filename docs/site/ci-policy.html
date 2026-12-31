@@ -36,14 +36,18 @@
 </table>
 <h2>Repository properties</h2>
 <ul>
-<li><code>ci_managed=true</code> enables the shared baseline and dependency checks.</li>
-<li><code>ros1_melodic</code>, <code>ros1_noetic</code>, <code>ros2_lyrical</code> select distribution-specific checks independently.</li>
+<li><code>ci_managed=true</code> is the intended target of the shared baseline, the pull request title check and the dependency checks.</li>
+<li><code>ros1_melodic</code>, <code>ros1_noetic</code>, <code>ros2_lyrical</code> select distribution-specific checks independently. The <code>ros2_jazzy</code>
+property exists in the organization schema, but there is no Jazzy workflow yet, so setting it has no effect.</li>
 <li><code>codeql_required=true</code> selects the CodeQL results ruleset; it does not execute the scanner itself.</li>
 <li><code>ci_pilot=true</code> identifies the dedicated CI validation repositories when pilot rulesets are configured.</li>
 <li><code>quality_profile</code> sets the strictness: <code>production</code> makes the advisory hooks (<code>typos</code>, <code>actionlint</code>, <code>zizmor</code>) blocking,
-<code>experimental</code> and <code>legacy</code> turn the PR title check into a warning, <code>development</code> (default) is in between.</li>
-<li><code>product</code> sets the owner (<code>aristos</code>, <code>bluebot</code>, <code>shared</code>, <code>infrastructure</code>, <code>other</code>).
--<code>security_tier</code> highlights security importance.</li>
+<code>experimental</code> and <code>legacy</code> turn the PR title check into a warning, <code>development</code> is in between. An unset value behaves
+like <code>development</code>.</li>
+<li><code>product</code> sets the owner (<code>aristos</code>, <code>bluebot</code>, <code>shared</code>, <code>infrastructure</code>, <code>other</code>).</li>
+<li><code>security_tier</code> highlights security importance.</li>
+<li><code>product</code> and <code>security_tier</code> are descriptive labels: no workflow reads them today. The workflows read only
+<code>quality_profile</code>.</li>
 </ul>
 <p>Use <strong>one ROS generation per repository</strong>: several ROS1 distributions may be enabled together, but not ROS1 and ROS2, because both workflows resolve every <code>package.xml</code>. Migrate to ROS2 in a separate repository or on a branch that switches the properties when merged. Pilot rulesets and production rulesets must <strong>not overlap</strong> in a way that runs two revisions of the same required workflow. Defaults are protected: changes go via PR and review.</p>
 <h2>Baseline is not a ROS formatter</h2>
