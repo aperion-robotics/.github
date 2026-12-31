@@ -449,6 +449,12 @@ external/
 .aperion-ci/
 ```
 
+These paths are matched at the repository root and skip every baseline hook.
+
+The formatting hooks (`end-of-file-fixer`, `mixed-line-ending`, `trailing-whitespace`) also skip `third_party/`,
+`vendor/`, `external/` and `lib/` directories at any depth, so vendored upstream code is not rewritten. All other
+hooks, including the large-file, private-key, forbidden-file and recording checks, still run there.
+
 Consumer repositories use the baseline from the same `aperion-robotics/.github` commit as the required workflow
 (`github.workflow_sha`).
 
